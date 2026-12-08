@@ -1,0 +1,6 @@
+/* PLACEHOLDERS: replace with the real Figma colors and fonts */
+:root {
+  --bg: #f9f7f1; --surface: #fff; --text: #142f2f; --muted: #506762;
+  --primary: #103e39; --border: #dce5dd; --radius: 10px;
+  --font: Inter, Arial, sans-serif; --font-display: 'Playfair Display', Georgia, serif;
+}

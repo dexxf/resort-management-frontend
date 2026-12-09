@@ -1,31 +1,57 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Button from '../../components/Button.jsx'
 import Field from '../../components/Field.jsx'
 
 export default function Register() {
-  const [owner, setOwner] = useState(false)
-  const tab = (isOwner, label) => (
-    <Button type="button" variant={owner === isOwner ? 'primary' : 'outline'} aria-pressed={owner === isOwner} onClick={() => setOwner(isOwner)}>{label}</Button>
-  )
+  const navigate = useNavigate()
+  const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+
+  async function register(event) {
+    event.preventDefault()
+    setError('')
+    setSubmitting(true)
+
+    try {
+      const response = await fetch(`${apiUrl}/auth/password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: event.currentTarget.email.value,
+          password: event.currentTarget.password.value,
+        }),
+      })
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}))
+        throw new Error(result.detail?.message || 'We couldn’t create your account. Please try again.')
+      }
+
+      navigate('/sign-in?registered=success', { replace: true })
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'We couldn’t create your account. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
   return (
-    <>
-      <div><small>JOIN ARAW &amp; TIDE</small><h1>Make yourself at home.</h1></div>
-      <form className="card form" onSubmit={(e) => e.preventDefault()}>
-        <div className="grid two">{tab(false, 'I’m a Guest')}{tab(true, 'I’m a Resort Owner')}</div>
-        <h3>{owner ? 'Register your resort' : 'Create a guest account'}</h3>
-        <Field label="Full name" placeholder={owner ? 'Mara Santos' : 'Jamie Cruz'} required />
-        <Field label="Email address" type="email" placeholder={owner ? 'mara@example.com' : 'jamie@example.com'} required />
-        <Field label="Username" placeholder={owner ? 'mara.santos' : 'jamie.cruz'} required />
-        <Field label="Password" type="password" placeholder="At least 8 characters" minLength={8} required />
-        {owner && <>
-          <Field label="Resort name" placeholder="Amihan Cove" required />
-          <Field label="Resort location" placeholder="San Juan, Batangas" required />
-          <b>Approval required</b>
-        </>}
-        <Button>{owner ? 'Submit for approval →' : 'Create guest account →'}</Button>
+    <section className="auth">
+      <div className="photo" aria-hidden="true" />
+      <form className="card form" onSubmit={register}>
+        <div>
+          <small>JOIN ARAW &amp; TIDE</small>
+          <h1>Create your account.</h1>
+          <p>Use one account to book stays. You can apply to host a resort later; hosting access requires admin approval.</p>
+        </div>
+        {error && <p role="alert">{error}</p>}
+        <Field label="Email address" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+        <Field label="Password" name="password" type="password" autoComplete="new-password" placeholder="At least 8 characters" minLength={8} required />
+        <Button type="submit" disabled={submitting}>{submitting ? 'Creating account…' : 'Create account →'}</Button>
         <p>Already have an account? <Link to="/sign-in">Sign in</Link></p>
       </form>
-    </>
+    </section>
   )
 }

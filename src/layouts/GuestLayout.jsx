@@ -6,7 +6,7 @@ const Brand = () => <Link to="/" className="brand"><i />Araw &amp; Tide</Link>
 export default function GuestLayout() {
   return (
     <>
-      <header className="bar">
+      <header className="bar guest-header">
         <Brand />
         <nav className="row"><NavLink to="/resorts">Explore resorts</NavLink><NavLink to="/trips">My trips</NavLink></nav>
         <div className="row"><Link to="/sign-in">Sign in</Link><Button to="/register">Create an account</Button></div>

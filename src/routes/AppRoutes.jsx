@@ -11,6 +11,7 @@ import { Routes, Route } from 'react-router-dom'
 import GuestLayout from '../layouts/GuestLayout.jsx'
 import Home from '../pages/Home.jsx'
 import SignIn from '../features/authentication/SignIn.jsx'
+import ChooseProfile from '../features/authentication/ChooseProfile.jsx'
 import ResortSearch from '../features/rooms/ResortSearch.jsx'
 import ResortDetail from '../features/rooms/ResortDetail.jsx'
 import Reservation from '../features/reservations/Reservation.jsx'
@@ -23,7 +24,9 @@ export default function AppRoutes() {
     <Routes>
       <Route element={<GuestLayout />}>
         <Route index element={<Home />} />
+        <Route path="home" element={<Home />} />
         <Route path="sign-in" element={<SignIn />} />
+        <Route path="choose-profile" element={<ChooseProfile />} />
         <Route path="resorts" element={<ResortSearch />} />
         <Route path="resorts/amihan-cove" element={<ResortDetail />} />
         <Route path="reserve" element={<Reservation />} />

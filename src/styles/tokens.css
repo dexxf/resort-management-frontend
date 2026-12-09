@@ -1,6 +1,28 @@
-/* PLACEHOLDERS: replace with the real Figma colors and fonts */
 :root {
-  --bg: #f9f7f1; --surface: #fff; --text: #142f2f; --muted: #506762;
-  --primary: #103e39; --border: #dce5dd; --radius: 10px;
-  --font: Inter, Arial, sans-serif; --font-display: 'Playfair Display', Georgia, serif;
+  color-scheme: light;
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-muted: #f0f2ee;
+  --text: #1c302e;
+  --muted: #536663;
+  --primary: #15574f;
+  --primary-strong: #10473f;
+  --accent: #bd714d;
+  --border: #d6dfda;
+  --border-strong: #b7c6bf;
+  --success: #286947;
+  --warning: #815516;
+  --danger: #a43d36;
+  --radius: 8px;
+  --radius-large: 12px;
+  --font: Inter, "Segoe UI", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --shadow-soft: 0 1px 3px rgb(20 45 39 / 7%);
 }

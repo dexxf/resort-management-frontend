@@ -7,7 +7,7 @@ import Restaurant from '../features/restaurant/Restaurant.jsx'
 import Store from '../features/inventory/Store.jsx'
 import Reports from '../features/reports/Reports.jsx'
 import Staff from '../features/dashboard/Staff.jsx'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import GuestLayout from '../layouts/GuestLayout.jsx'
 import Home from '../pages/Home.jsx'
 import SignIn from '../features/authentication/SignIn.jsx'
@@ -36,6 +36,7 @@ export default function AppRoutes() {
         <Route path="*" element={<p>This screen isn’t built yet.</p>} />
       </Route>
       <Route path="console" element={<ConsoleLayout />}>
+        <Route index element={<Navigate to="overview" replace />} />
         <Route path="overview" element={<Overview />} />
         <Route path="branches" element={<Branches />} />
         <Route path="front-desk" element={<FrontDesk />} />

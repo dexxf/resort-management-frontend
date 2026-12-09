@@ -1,15 +1,25 @@
 import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import Button from '../components/Button.jsx'
 import Field from '../components/Field.jsx'
 import ResortCard from '../features/rooms/ResortCard.jsx'
 import { resorts } from '../features/rooms/data.js'
+import DestinationCombobox from '../features/rooms/DestinationCombobox.jsx'
+import StayDateFields, { DEFAULT_CHECK_IN, DEFAULT_CHECK_OUT } from '../features/rooms/StayDateFields.jsx'
 
 const rooms = [['01 / 1 GUEST', 'Single', 'Solo escapes'], ['02 / 2 GUESTS', 'Couple', 'Time for two'], ['03 / 3–5 GUESTS', 'Family', 'Room for little ones'], ['04 / 6–10 GUESTS', 'Group', 'Better together']]
 const reasons = [['Handpicked resorts', 'Independent stays worth the journey.'], ['Clear booking terms', 'See your deposit and refund policy before you pay.'], ['One place for your stay', 'Find reservations, receipts, and room charges in My Trips.']]
 
 export default function Home() {
   const navigate = useNavigate()
-  const search = (e) => { e.preventDefault(); navigate('/resorts') }
+  const [destination, setDestination] = useState('Batangas, Philippines')
+  const [checkIn, setCheckIn] = useState(DEFAULT_CHECK_IN)
+  const [checkOut, setCheckOut] = useState(DEFAULT_CHECK_OUT)
+  const search = (event) => {
+    event.preventDefault()
+    const params = new URLSearchParams({ destination, checkIn, checkOut })
+    navigate(`/resorts?${params.toString()}`)
+  }
   return (
     <>
       <section className="hero">
@@ -22,8 +32,8 @@ export default function Home() {
         <div className="photo" aria-label="Coastal resort" />
       </section>
       <form className="card search" onSubmit={search}>
-        <Field label="DESTINATION" defaultValue="Batangas, Philippines" />
-        <Field label="CHECK-IN AND OUT" defaultValue="Dec 18 – 20, 2026" />
+        <DestinationCombobox value={destination} onChange={setDestination} />
+        <StayDateFields checkIn={checkIn} checkOut={checkOut} onCheckInChange={setCheckIn} onCheckOutChange={setCheckOut} />
         <Field label="GUESTS" defaultValue="2 adults" />
         <Button>Search stays →</Button>
       </form>
